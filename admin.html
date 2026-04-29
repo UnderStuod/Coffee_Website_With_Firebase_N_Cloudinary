@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý - Mixed Coffee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="icon.png" type="image/png">
+    <style>
+        .image-preview-container {
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            background: #f8f9fa;
+            transition: all 0.3s;
+        }
+        .image-preview-container:hover {
+            border-color: var(--accent-gold);
+            background: #fffef7;
+        }
+        .image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: none;
+        }
+        .upload-icon {
+            font-size: 3rem;
+            color: #adb5bd;
+            margin-bottom: 15px;
+        }
+        .file-info {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent-gold);
+        }
+        .progress-bar-custom {
+            height: 8px;
+            border-radius: 4px;
+            background: #e9ecef;
+            overflow: hidden;
+            margin-top: 10px;
+            display: none;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-gold), #ffd700);
+            width: 0%;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-custom">
+        <div class="container">
+            <span class="brand-title">TRANG QUẢN LÝ (ADMIN)</span>
+            <div class="d-flex align-items-center">
+                
+                 <a href="index.html" class="btn btn-outline-light btn-sm me-2">
+                     <i class="fas fa-home me-1"></i>Về Trang Chủ
+                 </a>
+                 
+                 <a href="admin-orders.html" class="btn btn-outline-warning btn-sm me-2">
+                     <i class="fas fa-clipboard-list me-1"></i>Đơn Hàng
+                 </a>
+                 <button id="btn-logout" class="btn btn-warning btn-sm fw-bold">
+                     <i class="fas fa-sign-out-alt me-1"></i>Đăng Xuất
+                 </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Card chính -->
+                <div class="card p-4 shadow fade-in-up">
+                    <!-- Header -->
+                    <div class="text-center mb-4">
+                        <h3 style="color: var(--primary-bg); font-family: 'Oswald'">
+                            <i class="fas fa-plus-circle me-2"></i>THÊM MÓN MỚI
+                        </h3>
+                        <p class="text-muted">Thêm sản phẩm mới vào menu Mixed Coffee</p>
+                    </div>
+
+                    <!-- Thông báo Cloudinary -->
+                    <!-- Thay thế phần thông báo Cloudinary (dòng 44-55) -->
+<div class="alert alert-info mb-4">
+    <div class="d-flex align-items-center">
+        <i class="fas fa-cloud-upload-alt fa-2x me-3"></i>
+        <div>
+            <h6 class="mb-1"><strong>Ảnh sẽ được upload lên Cloudinary</strong></h6>
+            <small class="text-muted">
+                <i class="fas fa-check-circle text-success me-1"></i>
+                Cloud Name: <code>dexdag9k7</code> | 
+                Upload Preset: <code>mixed_coffee_upload</code>
+            </small>
+        </div>
+    </div>
+</div>
+                    <!-- Form thêm sản phẩm -->
+                    <form id="add-product-form">
+                        <!-- Tên món -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-tag me-2"></i>Tên món <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-mug-hot"></i></span>
+                                <input type="text" id="prod-name" class="form-control" 
+                                       placeholder="VD: Cà Phê Sữa Đá" required>
+                            </div>
+                            <small class="text-muted">Tên món phải rõ ràng và hấp dẫn</small>
+                        </div>
+                        
+                        <!-- Giá tiền -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-money-bill-wave me-2"></i>Giá tiền (VNĐ) <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-dollar-sign"></i></span>
+                                <input type="number" id="prod-price" class="form-control" 
+                                       placeholder="35000" min="1000" step="1000" required>
+                                <span class="input-group-text">đ</span>
+                            </div>
+                            <small class="text-muted">Giá tối thiểu: 1,000đ</small>
+                        </div>
+
+                        <!-- Danh mục -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-list me-2"></i>Danh mục
+                            </label>
+                            <select id="prod-category" class="form-select">
+                                <option value="coffee">☕ Cà phê</option>
+                                <option value="tea">🍵 Trà</option>
+                                <option value="drink">🥤 Đồ uống khác</option>
+                                <option value="food">🍰 Đồ ăn vặt</option>
+                                <option value="dessert">🍨 Tráng miệng</option>
+                                <option value="combo">🎁 Combo</option>
+                            </select>
+                        </div>
+
+                        <!-- Mô tả -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-align-left me-2"></i>Mô tả
+                            </label>
+                            <textarea id="prod-desc" class="form-control" rows="3" 
+                                      placeholder="Mô tả ngắn về món ăn/thức uống..."></textarea>
+                        </div>
+
+                        <!-- Upload ảnh với preview -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-image me-2"></i>Hình ảnh sản phẩm <span class="text-danger">*</span>
+                            </label>
+                            
+                            <!-- Container upload -->
+                            <div class="image-preview-container mb-3" 
+                                 onclick="document.getElementById('prod-img').click()"
+                                 style="cursor: pointer;">
+                                
+                                <!-- Icon upload ban đầu -->
+                                <div id="upload-icon" class="upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                
+                                <!-- Hướng dẫn -->
+                                <h5 id="upload-text" class="text-muted">Nhấn để chọn ảnh</h5>
+                                <p class="text-muted small mb-0">
+                                    Hoặc kéo thả ảnh vào đây<br>
+                                    JPG, PNG, GIF (tối đa 5MB)
+                                </p>
+                                
+                                <!-- Preview ảnh -->
+                                <img id="image-preview" class="image-preview mt-3" alt="Preview">
+                                
+                                <!-- Thông tin file -->
+                                <div id="file-info" class="file-info" style="display: none;">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <strong id="file-name"></strong><br>
+                                            <small id="file-size" class="text-muted"></small>
+                                        </div>
+                                        <button type="button" class="btn btn-sm btn-outline-danger" 
+                                                onclick="removeImage()">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Progress bar -->
+                                <div id="progress-bar" class="progress-bar-custom">
+                                    <div id="progress-fill" class="progress-fill"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Input file ẩn -->
+                            <input type="file" id="prod-img" class="form-control d-none" 
+                                   accept="image/*" required
+                                   onchange="handleImageSelect(this)">
+                            
+                            <!-- Lưu ý -->
+                            <div class="alert alert-warning mt-3">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <small>
+                                    <strong>Lưu ý:</strong> Ảnh sẽ được tự động upload lên Cloudinary. 
+                                    Đảm bảo ảnh có chất lượng tốt, không vi phạm bản quyền.
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Nút submit -->
+                        <button type="submit" id="btn-submit" class="btn w-100 fw-bold py-3 mt-2" 
+                                style="background: linear-gradient(135deg, var(--primary-bg), #004466); color: white;">
+                            <i class="fas fa-plus-circle me-2"></i>THÊM MÓN MỚI
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Thông tin hướng dẫn -->
+                <div class="row mt-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-cloud-upload-alt fa-2x text-primary"></i>
+                                </div>
+                                <h6>Upload Cloudinary</h6>
+                                <p class="small text-muted">Ảnh tự động upload lên cloud, không lưu trữ local</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-bolt fa-2x text-success"></i>
+                                </div>
+                                <h6>Tốc độ cao</h6>
+                                <p class="small text-muted">CDN toàn cầu, load ảnh nhanh trên mọi thiết bị</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center">
+                                <div class="mb-3">
+                                    <i class="fas fa-chart-line fa-2x text-warning"></i>
+                                </div>
+                                <h6>Quản lý dễ dàng</h6>
+                                <p class="small text-muted">Xem, xóa ảnh trực tiếp trên Cloudinary Dashboard</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer thông tin -->
+                <div class="text-center mt-4">
+                    <p class="text-muted">
+                        <i class="fas fa-shield-alt me-1"></i>
+                        Khu vực bảo mật: Chỉ tài khoản có quyền Admin mới truy cập được.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script xử lý preview ảnh -->
+    <script>
+        // Biến lưu file ảnh
+        let selectedFile = null;
+        
+        // Xử lý khi chọn ảnh
+        function handleImageSelect(input) {
+            if (input.files && input.files[0]) {
+                selectedFile = input.files[0];
+                
+                // Kiểm tra kích thước file
+                if (selectedFile.size > 5 * 1024 * 1024) {
+                    alert('⚠️ Ảnh quá lớn! Vui lòng chọn ảnh dưới 5MB.');
+                    resetImagePreview();
+                    return;
+                }
+                
+                // Kiểm tra loại file
+                const validTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+                if (!validTypes.includes(selectedFile.type)) {
+                    alert('⚠️ Chỉ chấp nhận file ảnh (JPG, PNG, GIF, WebP)!');
+                    resetImagePreview();
+                    return;
+                }
+                
+                // Hiển thị preview
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Ẩn icon và text upload
+                    document.getElementById('upload-icon').style.display = 'none';
+                    document.getElementById('upload-text').style.display = 'none';
+                    
+                    // Hiển thị preview ảnh
+                    const preview = document.getElementById('image-preview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    
+                    // Hiển thị thông tin file
+                    document.getElementById('file-name').textContent = selectedFile.name;
+                    document.getElementById('file-size').textContent = 
+                        `(${(selectedFile.size / 1024).toFixed(2)} KB)`;
+                    document.getElementById('file-info').style.display = 'block';
+                    
+                    // Thay đổi style container
+                    const container = document.querySelector('.image-preview-container');
+                    container.style.borderStyle = 'solid';
+                    container.style.borderColor = 'var(--accent-gold)';
+                    
+                    console.log('📁 File đã chọn:', selectedFile.name);
+                    console.log('📊 Kích thước:', (selectedFile.size / 1024).toFixed(2), 'KB');
+                    console.log('📄 Loại file:', selectedFile.type);
+                };
+                
+                reader.readAsDataURL(selectedFile);
+            }
+        }
+        
+        // Xóa ảnh đã chọn
+        function removeImage() {
+            resetImagePreview();
+            document.getElementById('prod-img').value = '';
+            selectedFile = null;
+        }
+        
+        // Reset preview về trạng thái ban đầu
+        function resetImagePreview() {
+            // Hiển thị lại icon và text
+            document.getElementById('upload-icon').style.display = 'block';
+            document.getElementById('upload-text').style.display = 'block';
+            
+            // Ẩn preview ảnh
+            document.getElementById('image-preview').style.display = 'none';
+            
+            // Ẩn thông tin file
+            document.getElementById('file-info').style.display = 'none';
+            
+            // Reset style container
+            const container = document.querySelector('.image-preview-container');
+            container.style.borderStyle = 'dashed';
+            container.style.borderColor = '#ddd';
+            
+            // Ẩn progress bar
+            document.getElementById('progress-bar').style.display = 'none';
+            document.getElementById('progress-fill').style.width = '0%';
+        }
+        
+        // Hiển thị progress bar
+        function showProgressBar(percent) {
+            const progressBar = document.getElementById('progress-bar');
+            const progressFill = document.getElementById('progress-fill');
+            
+            progressBar.style.display = 'block';
+            progressFill.style.width = percent + '%';
+            
+            if (percent >= 100) {
+                setTimeout(() => {
+                    progressBar.style.display = 'none';
+                }, 1000);
+            }
+        }
+        
+        // Drag and drop support
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropZone = document.querySelector('.image-preview-container');
+            
+            // Ngăn hành vi mặc định
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            // Highlight drop zone khi kéo vào
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropZone.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, unhighlight, false);
+            });
+            
+            function highlight() {
+                dropZone.style.borderColor = 'var(--accent-gold)';
+                dropZone.style.backgroundColor = '#fffef7';
+            }
+            
+            function unhighlight() {
+                dropZone.style.borderColor = '#ddd';
+                dropZone.style.backgroundColor = '#f8f9fa';
+            }
+            
+            // Xử lý drop file
+            dropZone.addEventListener('drop', handleDrop, false);
+            
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                
+                if (files.length > 0) {
+                    // Chỉ lấy file đầu tiên
+                    const fileInput = document.getElementById('prod-img');
+                    fileInput.files = files;
+                    handleImageSelect(fileInput);
+                }
+            }
+        });
+    </script>
+
+    <!-- Script chính -->
+    <script type="module">
+        import { checkAuth, handleAddProduct, logoutUser } from './app.js';
+    
+    console.log("🔧 Admin page loaded");
+    console.log("🌥️ Cloudinary: dexdag9k7");
+
+    // 1. Kiểm tra quyền Admin
+    checkAuth(true); 
+
+    // 2. Xử lý Đăng xuất
+    document.getElementById('btn-logout').onclick = logoutUser;
+
+    // 3. Xử lý Thêm món
+    const form = document.getElementById('add-product-form');
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        console.log("📝 Form submitted, calling handleAddProduct...");
+        
+        // Hiển thị progress bar giả lập
+        if (typeof showProgressBar === 'function') {
+            showProgressBar(30);
+        }
+        
+        // Gọi hàm xử lý
+        await handleAddProduct();
+    });
+    
+    // 4. Tự động focus vào ô tên sản phẩm
+    document.getElementById('prod-name').focus();
+    
+    // 5. Form validation
+    const priceInput = document.getElementById('prod-price');
+    priceInput.addEventListener('input', function() {
+        if (this.value < 1000) {
+            this.setCustomValidity('Giá tối thiểu là 1,000đ');
+        } else {
+            this.setCustomValidity('');
+        }
+    });
+    </script>
+</body>
+</html>

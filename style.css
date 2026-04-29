@@ -1,0 +1,293 @@
+/* style.css - Mixed Coffee */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap');
+
+:root {
+    --primary-bg: #00334e; /* Xanh cổ vịt đậm */
+    --accent-gold: #d4af37; /* Vàng đồng sang trọng */
+    --light-gold: #e6c158;
+    --text-light: #ffffff;
+    --text-dark: #333333;
+    --card-bg: #ffffff;
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --info: #17a2b8;
+    --light-gray: #f8f9fa;
+    --border-color: #dee2e6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body { 
+    font-family: 'Roboto', sans-serif; 
+    background-color: var(--light-gray); 
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* ============ NAVBAR ============ */
+.navbar-custom { 
+    background-color: var(--primary-bg); 
+    padding: 15px 0; 
+    border-bottom: 3px solid var(--accent-gold);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand-title { 
+    font-family: 'Oswald', sans-serif; 
+    font-size: 28px; 
+    color: var(--accent-gold); 
+    letter-spacing: 2px; 
+    text-transform: uppercase; 
+    text-decoration: none; 
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.brand-title:hover {
+    color: var(--light-gold);
+    transform: scale(1.05);
+}
+
+.nav-link { 
+    color: #e0e0e0; 
+    margin: 0 15px; 
+    text-transform: uppercase; 
+    font-size: 14px; 
+    text-decoration: none; 
+    transition: 0.3s;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-link:hover { 
+    color: var(--accent-gold); 
+}
+
+.nav-link.active { 
+    color: var(--accent-gold); 
+    font-weight: bold;
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent-gold);
+}
+
+/* Mobile menu */
+.navbar-toggler {
+    border: 1px solid var(--accent-gold);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* ============ HERO SECTION ============ */
+.hero {
+    background: linear-gradient(rgba(0,51,78,0.85), rgba(0,51,78,0.7)), 
+                url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1920');
+    height: 70vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+}
+
+.hero h1 { 
+    font-family: 'Oswald', sans-serif; 
+    font-size: 3.5rem; 
+    color: var(--accent-gold); 
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    letter-spacing: 1px;
+}
+
+.hero p { 
+    font-size: 1.3rem; 
+    letter-spacing: 0.5px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .hero p { font-size: 1.1rem; }
+}
+
+/* ============ BUTTONS ============ */
+.btn-warning {
+    background-color: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: var(--primary-bg);
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-warning:hover {
+    background-color: var(--light-gold);
+    border-color: var(--light-gold);
+    color: var(--primary-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.btn-outline-warning {
+    color: var(--accent-gold);
+    border-color: var(--accent-gold);
+}
+
+.btn-outline-warning:hover {
+    background-color: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: var(--primary-bg);
+}
+
+/* ============ MENU CARD ============ */
+.menu-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+    border: 1px solid var(--border-color);
+}
+
+.menu-card:hover { 
+    transform: translateY(-10px); 
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.menu-card .card-img-top {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.menu-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.card-title { 
+    color: var(--primary-bg); 
+    font-weight: bold; 
+    font-family: 'Oswald', sans-serif; 
+    font-size: 1.3rem; 
+    margin-bottom: 10px;
+}
+
+.card-price { 
+    color: var(--accent-gold); 
+    font-weight: bold; 
+    font-size: 1.4rem; 
+    margin: 15px 0;
+}
+
+/* ============ ANIMATIONS ============ */
+.fade-in-up { 
+    animation: fadeInUp 1s ease-out; 
+}
+
+@keyframes fadeInUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(30px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* ============ UTILITY CLASSES ============ */
+.text-gold {
+    color: var(--accent-gold) !important;
+}
+
+.bg-primary-dark {
+    background-color: var(--primary-bg) !important;
+}
+
+.rounded-lg {
+    border-radius: 15px !important;
+}
+
+.shadow-lg {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+}
+
+/* ============ FORM STYLES ============ */
+.form-control:focus {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+}
+
+.form-select:focus {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+}
+
+/* ============ BADGES ============ */
+.badge.bg-warning {
+    background-color: var(--accent-gold) !important;
+    color: var(--primary-bg);
+}
+
+/* ============ LOADING SPINNER ============ */
+.spinner-border.text-warning {
+    color: var(--accent-gold) !important;
+}
+
+/* ============ FOOTER ============ */
+footer {
+    background-color: var(--primary-bg);
+    color: white;
+    padding: 30px 0;
+    margin-top: 50px;
+}
+
+.footer-links a {
+    color: #e0e0e0;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--accent-gold);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.2rem; }
+    .hero p { font-size: 1rem; }
+    .brand-title { font-size: 22px; }
+    .menu-card .card-img-top { height: 200px; }
+}

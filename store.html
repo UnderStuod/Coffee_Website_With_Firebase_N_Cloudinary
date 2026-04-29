@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hệ Thống Cửa Hàng - Mixed Coffee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="icon.png" type="image/png">
+    <style>
+        .store-hero {
+            background: linear-gradient(rgba(0,51,78,0.9), rgba(0,51,78,0.8)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+        .store-card {
+            border-radius: 15px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .store-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .store-img {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+        .map-container {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+            border: 3px solid var(--accent-gold);
+        }
+        .store-info {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-gold);
+        }
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-gold);
+            color: var(--primary-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .directions-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .directions-btn:hover {
+            transform: scale(1.05);
+            color: white;
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+        }
+        .phone-btn {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .phone-btn:hover {
+            transform: scale(1.05);
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 123, 255, 0.3);
+        }
+        .store-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .feature-badge {
+            background: white;
+            border: 2px solid var(--accent-gold);
+            color: var(--primary-bg);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+        }
+        .feature-badge i {
+            margin-right: 5px;
+            color: var(--accent-gold);
+        }
+        .store-hours-table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        .store-hours-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .store-hours-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .store-hours-table tr:last-child td {
+            border-bottom: none;
+        }
+        .highlight-day {
+            background: rgba(212, 175, 55, 0.1) !important;
+            font-weight: bold;
+            color: var(--primary-bg);
+        }
+        .section-title {
+            color: var(--primary-bg);
+            font-family: 'Oswald', sans-serif;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-gold);
+        }
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        .social-link:hover {
+            transform: scale(1.1);
+        }
+        .facebook-bg {
+            background: #3b5998;
+        }
+        .instagram-bg {
+            background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+        }
+        .tiktok-bg {
+            background: #000000;
+        }
+        .zalo-bg {
+            background: #0068ff;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-custom sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="brand-title">MIXED COFFEE</a>
+            <div class="d-none d-md-flex align-items-center">
+                <a href="index.html" class="nav-link">Trang Chủ</a>
+                <a href="menu.html" class="nav-link">Thực Đơn</a>
+                <a href="store.html" class="nav-link active">Cửa Hàng</a>
+                <a href="news.html" class="nav-link">Tin Tức</a>
+                <a href="contact.html" class="nav-link">Liên Hệ</a>
+            </div>
+            <div class="d-flex align-items-center">
+                <a href="login.html" class="btn btn-outline-warning btn-sm">
+                    <i class="fas fa-user me-1"></i>Tài Khoản
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="store-hero">
+        <div class="container">
+            <h1 style="font-family: 'Oswald'; font-size: 3rem; letter-spacing: 2px;">HỆ THỐNG CỬA HÀNG</h1>
+            <p class="text-warning fs-5">Không gian tuyệt vời - Hương vị đích thực</p>
+            <div class="mt-4">
+                <a href="#store-map" class="btn btn-warning btn-lg px-4 py-2 me-3">
+                    <i class="fas fa-map-marker-alt me-2"></i>XEM BẢN ĐỒ
+                </a>
+                <a href="tel:19001234" class="btn btn-outline-light btn-lg px-4 py-2">
+                    <i class="fas fa-phone-alt me-2"></i>1900 1234
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <!-- Main Store Card -->
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="store-card">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&h=400" 
+                         class="store-img" alt="Mixed Coffee Tân Phú">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h2 class="card-title fw-bold mb-2" style="color: var(--primary-bg);">
+                                    <i class="fas fa-store me-2 text-warning"></i>Mixed Coffee - Tân Phú
+                                </h2>
+                                <p class="text-muted mb-1">
+                                    <i class="fas fa-map-marker-alt text-warning me-2"></i>
+                                    <strong>Địa chỉ:</strong> 140 Lê Trọng Tấn, Phường Tây Thạnh, Quận Tân Phú, TP.HCM
+                                </p>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-warning text-dark fs-6 px-3 py-2">
+                                    <i class="fas fa-star me-1"></i>4.8/5
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="store-features mt-3">
+                            <span class="feature-badge">
+                                <i class="fas fa-wifi"></i> WiFi miễn phí
+                            </span>
+                            <span class="feature-badge">
+                                <i class="fas fa-car"></i> Chỗ đỗ xe
+                            </span>
+                            <span class="feature-badge">
+                                <i class="fas fa-snowflake"></i> Máy lạnh
+                            </span>
+                            <span class="feature-badge">
+                                <i class="fas fa-plug"></i> Ổ cắm điện
+                            </span>
+                            <span class="feature-badge">
+                                <i class="fas fa-music"></i> Nhạc nhẹ
+                            </span>
+                        </div>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="info-item">
+                                    <div class="info-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Thời gian mở cửa</h6>
+                                        <table class="store-hours-table">
+                                            <tr>
+                                                <td>Thứ 2 - Thứ 6</td>
+                                                <td class="text-end fw-bold">07:00 - 22:30</td>
+                                            </tr>
+                                            <tr class="highlight-day">
+                                                <td>Thứ 7</td>
+                                                <td class="text-end fw-bold">07:00 - 23:00</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Chủ Nhật</td>
+                                                <td class="text-end fw-bold">08:00 - 22:00</td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="info-item">
+                                    <div class="info-icon">
+                                        <i class="fas fa-phone-alt"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-bold mb-1">Liên hệ cửa hàng</h6>
+                                        <p class="mb-1"><strong>Hotline:</strong> +84 932 986 108</p>
+                                        <p class="mb-1"><strong>Điện thoại:</strong> 0932 986 108</p>
+                                        <p class="mb-0"><strong>Email:</strong> tanphu@mixedcoffee.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+                            <a href="https://maps.google.com/?q=140+Lê+Trọng+Tấn,+Tây+Thạnh,+Tân+Phú,+TPHCM" 
+                               target="_blank" class="directions-btn">
+                                <i class="fas fa-directions me-2"></i>Chỉ Đường với Google Maps
+                            </a>
+                            <a href="tel:0932986108" class="phone-btn">
+                                <i class="fas fa-phone-alt me-2"></i>Gọi Ngay
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Google Maps Section -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h3 class="section-title" id="store-map">
+                    <i class="fas fa-map-marked-alt me-2"></i>VỊ TRÍ TRÊN BẢN ĐỒ
+                </h3>
+                
+                <div class="map-container">
+                    <!-- Google Maps Embed -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.1234567890123!2d106.61999999999999!3d10.80111111111111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752be123456789%3A0xabcdef1234567890!2s140%20L%C3%AA%20Tr%E1%BB%8Dng%20T%E1%BA%A5n%2C%20T%C3%A2y%20Th%E1%BA%A1nh%2C%20T%C3%A2n%20Ph%C3%BA%2C%20TP.HCM!5e0!3m2!1svi!2s!4v1234567890123!5m2!1svi!2s" 
+                        width="100%" 
+                        height="400" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Hướng dẫn đường đi:</strong> Cửa hàng nằm trên đường Lê Trọng Tấn, gần ngã tư Lê Trọng Tấn - Lũy Bán Bích. 
+                    Dễ dàng tìm thấy với biển hiệu màu vàng nổi bật.
+                </div>
+            </div>
+        </div>
+
+        <!-- Store Information Section -->
+        <div class="row mt-5">
+            <div class="col-md-6">
+                <div class="store-info">
+                    <h4 class="section-title">
+                        <i class="fas fa-info-circle me-2"></i>THÔNG TIN CỬA HÀNG
+                    </h4>
+                    
+                    <div class="info-item mb-3">
+                        <div class="info-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Không gian & Sức chứa</h6>
+                            <p class="mb-0">Diện tích: 150m² • Sức chứa: 60 khách • Khu vực hút thuốc riêng • WC riêng biệt</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item mb-3">
+                        <div class="info-icon">
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Dịch vụ đặc biệt</h6>
+                            <p class="mb-0">Pha chế tại chỗ • Đặt bàn trước • WiFi tốc độ cao • Sạc điện thoại • Phục vụ tận bàn</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item mb-3">
+                        <div class="info-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Phương thức thanh toán</h6>
+                            <p class="mb-0">Tiền mặt • Thẻ ngân hàng • Momo • ZaloPay • ShopeePay • VNPay</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Dịch vụ giao hàng</h6>
+                            <p class="mb-0">ShopeeFood • GrabFood • NOW • Baemin • Giao hàng nhanh nội khu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="store-info">
+                    <h4 class="section-title">
+                        <i class="fas fa-images me-2"></i>KHÔNG GIAN CỬA HÀNG
+                    </h4>
+                    
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=400&h=200" 
+                                 class="img-fluid rounded" alt="Không gian 1">
+                        </div>
+                        <div class="col-6">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&h=200" 
+                                 class="img-fluid rounded" alt="Không gian 2">
+                        </div>
+                        <div class="col-6">
+                            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&h=200" 
+                                 class="img-fluid rounded" alt="Không gian 3">
+                        </div>
+                        <div class="col-6">
+                            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=400&h=200" 
+                                 class="img-fluid rounded" alt="Không gian 4">
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h6 class="fw-bold mb-2">Kết nối với chúng tôi</h6>
+                        <div class="social-links">
+                            <a href="https://facebook.com" target="_blank" class="social-link facebook-bg">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://instagram.com" target="_blank" class="social-link instagram-bg">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://tiktok.com" target="_blank" class="social-link tiktok-bg">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                            <a href="https://zalo.me/19001234" target="_blank" class="social-link zalo-bg">
+                                <i class="fab fa-facebook-messenger"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>Lưu ý:</strong> Cửa hàng đông khách vào giờ cao điểm (18:00 - 20:30). 
+                            Đề nghị đặt bàn trước để đảm bảo chỗ ngồi.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Coming Soon Section -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="store-info text-center">
+                    <h4 class="section-title text-center">
+                        <i class="fas fa-store-alt me-2"></i>CỬA HÀNG SẮP KHAI TRƯƠNG
+                    </h4>
+                    <div class="row justify-content-center">
+                        <div class="col-md-4">
+                            <div class="card border-dashed border-2 border-warning h-100">
+                                <div class="card-body text-center p-4">
+                                    <div class="mb-3">
+                                        <i class="fas fa-hard-hat fa-3x text-warning"></i>
+                                    </div>
+                                    <h5 class="fw-bold">Mixed Coffee - Quận 7</h5>
+                                    <p class="text-muted small">Phú Mỹ Hưng, Quận 7, TP.HCM</p>
+                                    <span class="badge bg-info">Sắp mở cửa</span>
+                                    <p class="mt-3 mb-0">
+                                        <small class="text-muted">
+                                            <i class="fas fa-calendar-alt me-1"></i>
+                                            Dự kiến: Tháng 1/2025
+                                        </small>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to store card
+            const storeCard = document.querySelector('.store-card');
+            if (storeCard) {
+                storeCard.classList.add('fade-in-up');
+            }
+            
+            // Handle phone button click
+            document.querySelectorAll('.phone-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    if (!confirm('Bạn có muốn gọi đến Hotline 1900 1234?')) {
+                        e.preventDefault();
+                    }
+                });
+            });
+            
+            // Handle directions button click
+            document.querySelectorAll('.directions-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Google Maps URL for the address
+                    const address = "140 Lê Trọng Tấn, Tây Thạnh, Tân Phú, TP.HCM";
+                    const encodedAddress = encodeURIComponent(address);
+                    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
+                    
+                    // Open in new tab
+                    window.open(mapsUrl, '_blank');
+                });
+            });
+            
+            // Show notification for coming soon
+            const comingSoonCard = document.querySelector('.border-dashed');
+            if (comingSoonCard) {
+                comingSoonCard.addEventListener('click', function() {
+                    alert('Cửa hàng Quận 7 đang trong giai đoạn hoàn thiện. Vui lòng theo dõi thông báo trên fanpage để biết ngày khai trương chính thức!');
+                });
+            }
+        });
+        
+        // Function to share store location
+        function shareStoreLocation() {
+            const storeInfo = {
+                title: 'Mixed Coffee - Tân Phú',
+                address: '140 Lê Trọng Tấn, Tây Thạnh, Tân Phú, TP.HCM',
+                phone: '1900 1234',
+                hours: '7:00 - 22:30',
+                url: window.location.href
+            };
+            
+            const shareText = `📍 ${storeInfo.title}\n🏠 ${storeInfo.address}\n📞 ${storeInfo.phone}\n⏰ ${storeInfo.hours}\n\n${storeInfo.url}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: storeInfo.title,
+                    text: shareText,
+                    url: storeInfo.url
+                });
+            } else {
+                // Fallback: Copy to clipboard
+                navigator.clipboard.writeText(shareText).then(() => {
+                    alert('Đã sao chép thông tin cửa hàng vào clipboard!');
+                });
+            }
+        }
+        
+        // Function to show larger map
+        function showFullScreenMap() {
+            const mapUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.1234567890123!2d106.61999999999999!3d10.80111111111111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752be123456789%3A0xabcdef1234567890!2s140%20L%C3%AA%20Tr%E1%BB%8Dng%20T%E1%BA%A5n%2C%20T%C3%A2y%20Th%E1%BA%A1nh%2C%20T%C3%A2n%20Ph%C3%BA%2C%20TP.HCM!5e0!3m2!1svi!2s!4v1234567890123!5m2!1svi!2s";
+            
+            const modalHtml = `
+                <div class="modal fade" id="fullScreenMapModal" tabindex="-1">
+                    <div class="modal-dialog modal-fullscreen">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Bản đồ Mixed Coffee Tân Phú</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body p-0">
+                                <iframe src="${mapUrl}" width="100%" height="100%" style="border:0;"></iframe>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                                <button type="button" class="btn btn-warning" onclick="shareStoreLocation()">
+                                    <i class="fas fa-share-alt me-2"></i>Chia sẻ địa chỉ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Remove existing modal
+            const existingModal = document.getElementById('fullScreenMapModal');
+            if (existingModal) existingModal.remove();
+            
+            // Add new modal
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('fullScreenMapModal'));
+            modal.show();
+        }
+        
+        // Add button for full screen map
+        document.addEventListener('DOMContentLoaded', function() {
+            const mapSection = document.querySelector('.map-container');
+            if (mapSection) {
+                const fullscreenBtn = document.createElement('button');
+                fullscreenBtn.className = 'btn btn-outline-warning btn-sm position-absolute';
+                fullscreenBtn.style.top = '10px';
+                fullscreenBtn.style.right = '10px';
+                fullscreenBtn.style.zIndex = '1000';
+                fullscreenBtn.innerHTML = '<i class="fas fa-expand-alt me-1"></i>Toàn màn hình';
+                fullscreenBtn.onclick = showFullScreenMap;
+                
+                mapSection.style.position = 'relative';
+                mapSection.appendChild(fullscreenBtn);
+            }
+        });
+    </script>
+    
+    <!-- Bootstrap JS for Modal -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

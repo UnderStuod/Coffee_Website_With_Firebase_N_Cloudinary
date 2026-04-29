@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Đơn Hàng - Mixed Coffee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="icon.png" type="image/png">
+    <style>
+        .table-hover tbody tr:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+        .badge {
+            font-size: 0.85em;
+            padding: 5px 10px;
+        }
+        .btn-group-sm .btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-custom">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span class="brand-title">QUẢN LÝ ĐƠN HÀNG</span>
+            <div class="d-flex align-items-center">
+                <a href="admin.html" class="btn btn-outline-light btn-sm me-2">
+                    <i class="fas fa-utensils me-1"></i>Quản Lý Menu
+                </a>
+                <a href="index.html" class="btn btn-outline-light btn-sm me-2">
+                    <i class="fas fa-home me-1"></i>Về Trang Chủ
+                </a>
+                <button id="btn-logout" class="btn btn-warning btn-sm fw-bold">
+                    <i class="fas fa-sign-out-alt me-1"></i>Đăng Xuất
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="mb-0">
+                        <i class="fas fa-clipboard-list text-primary me-2"></i>Danh sách đơn hàng
+                    </h3>
+                    <div class="d-flex align-items-center">
+                        <span class="me-2">Lọc theo trạng thái:</span>
+                        <select id="filter-status" class="form-select w-auto">
+                            <option value="all">Tất cả trạng thái</option>
+                            <option value="pending">Chờ xác nhận</option>
+                            <option value="confirmed">Đã xác nhận</option>
+                            <option value="completed">Hoàn thành</option>
+                            <option value="cancelled">Đã hủy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card shadow border-0">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="orders-table">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th width="120">Mã ĐH</th>
+                                        <th>Khách hàng</th>
+                                        <th>Sản phẩm</th>
+                                        <th width="120">Tổng tiền</th>
+                                        <th width="120">Trạng thái</th>
+                                        <th width="180">Ngày đặt</th>
+                                        <th width="140">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-body">
+                                    <!-- Dữ liệu sẽ được thêm bằng JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-3 text-muted small">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Tổng số đơn hàng: <span id="total-orders">0</span> | 
+                    Đang chờ xử lý: <span id="pending-orders">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal xem chi tiết đơn hàng -->
+    <div class="modal fade" id="orderDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Chi tiết đơn hàng</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="order-detail-content">
+                    Đang tải...
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="admin-orders.js"></script>
+    
+    <script>
+        // Hàm xem chi tiết đơn hàng (sẽ implement sau)
+        window.viewOrderDetail = function(orderId) {
+            // Tạm thời hiển thị alert
+            alert(`Xem chi tiết đơn hàng #${orderId}\nTính năng đang được phát triển!`);
+            
+            // Sau này sẽ mở modal hiển thị chi tiết
+            // const modal = new bootstrap.Modal(document.getElementById('orderDetailModal'));
+            // modal.show();
+        };
+    </script>
+</body>
+</html>

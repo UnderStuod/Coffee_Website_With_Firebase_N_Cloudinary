@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tin Tức & Sự Kiện - Mixed Coffee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="icon.png" type="image/png">
+    <style>
+        .news-hero {
+            background: linear-gradient(rgba(0,51,78,0.9), rgba(0,51,78,0.8)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1920');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+        .news-card {
+            border-radius: 15px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .news-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+        .category-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .read-time {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+        .news-excerpt {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 72px;
+        }
+        .featured-news {
+            border: 3px solid var(--accent-gold);
+            position: relative;
+        }
+        .featured-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-gold);
+            color: var(--primary-bg);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .news-detail-img {
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        .news-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        .news-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .news-meta {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .share-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        .share-btn:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+        .fb-color { background: #3b5998; }
+        .twitter-color { background: #1da1f2; }
+        .linkedin-color { background: #0077b5; }
+        .copy-color { background: #6c757d; }
+        .related-news-card {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .related-news-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-5px);
+        }
+        .pagination .page-link {
+            color: var(--primary-bg);
+            border: 1px solid var(--accent-gold);
+        }
+        .pagination .page-link:hover {
+            background: var(--accent-gold);
+            color: var(--primary-bg);
+        }
+        .pagination .active .page-link {
+            background: var(--accent-gold);
+            color: var(--primary-bg);
+            border-color: var(--accent-gold);
+        }
+        .news-category-filter {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .category-btn {
+            margin: 3px;
+            transition: all 0.3s;
+        }
+        .category-btn.active {
+            background: var(--accent-gold);
+            color: var(--primary-bg);
+            border-color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar-custom sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="brand-title">MIXED COFFEE</a>
+            <div class="d-none d-md-flex align-items-center">
+                <a href="index.html" class="nav-link">Trang Chủ</a>
+                <a href="menu.html" class="nav-link">Thực Đơn</a>
+                <a href="store.html" class="nav-link">Cửa Hàng</a>
+                <a href="news.html" class="nav-link active">Tin Tức</a>
+                <a href="contact.html" class="nav-link">Liên Hệ</a>
+            </div>
+            <div class="d-flex align-items-center">
+                <a href="login.html" class="btn btn-outline-warning btn-sm">
+                    <i class="fas fa-user me-1"></i>Tài Khoản
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="news-hero">
+        <div class="container">
+            <h1 style="font-family: 'Oswald'; font-size: 3rem; letter-spacing: 2px;">TIN TỨC & SỰ KIỆN</h1>
+            <p class="text-warning fs-5">Cập nhật những thông tin mới nhất từ Mixed Coffee</p>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <!-- Category Filter -->
+        <div class="news-category-filter">
+            <h4 class="mb-3" style="color: var(--primary-bg);">
+                <i class="fas fa-filter me-2"></i>Lọc theo danh mục
+            </h4>
+            <div class="d-flex flex-wrap">
+                <button class="btn btn-outline-primary category-btn active" data-category="all">
+                    <i class="fas fa-newspaper me-2"></i>Tất cả
+                </button>
+                <button class="btn btn-outline-primary category-btn" data-category="khuyen_mai">
+                    <i class="fas fa-gift me-2"></i>Khuyến mãi
+                </button>
+                <button class="btn btn-outline-primary category-btn" data-category="su_kien">
+                    <i class="fas fa-calendar-alt me-2"></i>Sự kiện
+                </button>
+                <button class="btn btn-outline-primary category-btn" data-category="khai_truong">
+                    <i class="fas fa-store me-2"></i>Khai trương
+                </button>
+                <button class="btn btn-outline-primary category-btn" data-category="san_pham">
+                    <i class="fas fa-coffee me-2"></i>Sản phẩm
+                </button>
+                <button class="btn btn-outline-primary category-btn" data-category="workshop">
+                    <i class="fas fa-palette me-2"></i>Workshop
+                </button>
+            </div>
+        </div>
+
+        <!-- Featured News -->
+        <div id="featured-news" class="mb-5">
+            <!-- Loaded by JavaScript -->
+        </div>
+
+        <!-- News Grid -->
+        <h3 class="mb-4" style="color: var(--primary-bg); font-family: 'Oswald'">
+            <i class="fas fa-newspaper me-2"></i>TIN TỨC MỚI NHẤT
+        </h3>
+        <div class="row g-4" id="news-grid">
+            <div class="col-12 text-center py-5">
+                <div class="spinner-border text-warning" role="status" style="width: 3rem; height: 3rem;"></div>
+                <p class="mt-3 text-muted fs-5">Đang tải tin tức...</p>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="News pagination" class="mt-5">
+            <ul class="pagination justify-content-center" id="news-pagination">
+                <!-- Generated by JavaScript -->
+            </ul>
+        </nav>
+
+        <!-- Newsletter Subscription -->
+        <div class="row mt-5">
+            <div class="col-lg-6 mx-auto">
+                <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #00334e, #004466); color: white;">
+                    <div class="card-body text-center p-5">
+                        <h4 class="mb-3">
+                            <i class="fas fa-envelope me-2 text-warning"></i>
+                            NHẬN TIN MỚI QUA EMAIL
+                        </h4>
+                        <p class="mb-4">Đăng ký để nhận thông tin khuyến mãi và sự kiện mới nhất từ Mixed Coffee</p>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Email của bạn..." id="newsletter-email">
+                            <button class="btn btn-warning" type="button" id="btn-subscribe">
+                                <i class="fas fa-paper-plane me-2"></i>Đăng ký
+                            </button>
+                        </div>
+                        <small class="text-light">Chúng tôi cam kết không spam email của bạn</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- News Detail Modal -->
+    <div class="modal fade" id="newsDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="newsModalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="newsModalBody">
+                    <!-- Loaded by JavaScript -->
+                </div>
+                <div class="modal-footer">
+                    <div class="share-buttons" id="shareButtons"></div>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script type="module">
+    import { getNewsList, getNewsDetail } from './app.js';
+    import { getFirestore, collection, getDocs, doc, getDoc, updateDoc, query, where, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+
+    const app = getApp();
+    const db = getFirestore(app);
+    
+    let allNews = [];
+    let currentCategory = 'all';
+    let currentPage = 1;
+    const itemsPerPage = 6;
+    
+    document.addEventListener('DOMContentLoaded', async () => {
+        await loadAllNews();
+        setupEventListeners();
+    });
+    
+    async function loadAllNews() {
+        try {
+            // Sử dụng hàm từ app.js
+            allNews = await getNewsList('all', 100); // Lấy tối đa 100 bài
+            
+            renderFeaturedNews();
+            renderNewsGrid();
+            renderPagination();
+            
+        } catch (error) {
+            console.error("Error loading news:", error);
+            document.getElementById('news-grid').innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                    <h4 class="text-danger">Không thể tải tin tức</h4>
+                    <p class="text-muted">${error.message}</p>
+                </div>`;
+        }
+    }
+    
+    function renderFeaturedNews() {
+        const featuredContainer = document.getElementById('featured-news');
+        if (allNews.length === 0) {
+            featuredContainer.innerHTML = '';
+            return;
+        }
+        
+        // Get latest featured news
+        const featured = allNews[0];
+        featuredContainer.innerHTML = `
+            <div class="card featured-news border-0">
+                <div class="row g-0">
+                    <div class="col-md-6">
+                        <img src="${featured.image_url || 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800'}" 
+                             class="img-fluid h-100" style="object-fit: cover; min-height: 300px;" alt="${featured.title}">
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="badge ${getCategoryBadgeClass(featured.category)} category-badge">
+                                    ${getCategoryName(featured.category)}
+                                </span>
+                                <span class="featured-badge">
+                                    <i class="fas fa-star me-1"></i>NỔI BẬT
+                                </span>
+                            </div>
+                            <h3 class="card-title fw-bold mb-3">${featured.title}</h3>
+                            <p class="card-text text-muted mb-4 news-excerpt">${featured.excerpt || ''}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar me-1"></i>
+                                        ${formatDate(featured.created_at)}
+                                    </small>
+                                    <small class="text-muted ms-3">
+                                        <i class="fas fa-clock me-1"></i>
+                                        ${featured.readTime || 3} phút đọc
+                                    </small>
+                                </div>
+                                <button class="btn btn-warning" onclick="viewNewsDetail('${featured.id}')">
+                                    <i class="fas fa-book-open me-2"></i>Đọc tiếp
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    function renderNewsGrid() {
+        const newsGrid = document.getElementById('news-grid');
+        
+        // Filter by category
+        let filteredNews = allNews;
+        if (currentCategory !== 'all') {
+            filteredNews = allNews.filter(news => news.category === currentCategory);
+        }
+        
+        // Pagination
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        const paginatedNews = filteredNews.slice(startIndex, endIndex);
+        
+        if (paginatedNews.length === 0) {
+            newsGrid.innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-newspaper fa-3x text-muted mb-3"></i>
+                    <h4 class="text-muted">Không có tin tức nào</h4>
+                    <p class="text-muted">Vui lòng chọn danh mục khác</p>
+                </div>`;
+            return;
+        }
+        
+        newsGrid.innerHTML = paginatedNews.map(news => `
+            <div class="col-md-4 mb-4">
+                <div class="news-card">
+                    <div style="position: relative;">
+                        <img src="${news.image_url || 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400'}" 
+                             class="news-img" style="height: 200px; object-fit: cover;" alt="${news.title}">
+                        <span class="badge ${getCategoryBadgeClass(news.category)} category-badge">
+                            ${getCategoryName(news.category)}
+                        </span>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="card-title fw-bold mb-3" style="min-height: 60px;">${news.title}</h5>
+                        <p class="card-text text-muted mb-3 news-excerpt">${news.excerpt || ''}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <div>
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar me-1"></i>
+                                    ${formatDate(news.created_at)}
+                                </small>
+                                <small class="text-muted ms-3 read-time">
+                                    <i class="fas fa-clock me-1"></i>
+                                    ${news.readTime || 3} phút
+                                </small>
+                            </div>
+                            <button class="btn btn-outline-dark btn-sm" onclick="viewNewsDetail('${news.id}')">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    function renderPagination() {
+        const pagination = document.getElementById('news-pagination');
+        let filteredNews = allNews;
+        if (currentCategory !== 'all') {
+            filteredNews = allNews.filter(news => news.category === currentCategory);
+        }
+        
+        const totalPages = Math.ceil(filteredNews.length / itemsPerPage);
+        
+        if (totalPages <= 1) {
+            pagination.innerHTML = '';
+            return;
+        }
+        
+        let html = `
+            <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage - 1})">Trước</a>
+            </li>`;
+        
+        for (let i = 1; i <= totalPages; i++) {
+            html += `
+                <li class="page-item ${currentPage === i ? 'active' : ''}">
+                    <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+                </li>`;
+        }
+        
+        html += `
+            <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                <a class="page-link" href="#" onclick="changePage(${currentPage + 1})">Sau</a>
+            </li>`;
+        
+        pagination.innerHTML = html;
+    }
+    
+    async function viewNewsDetail(newsId) {
+        try {
+            const news = await getNewsDetail(newsId);
+            
+            if (news) {
+                // Set modal content
+                document.getElementById('newsModalTitle').textContent = news.title;
+                
+                const content = `
+                    <div class="text-center mb-4">
+                        <img src="${news.image_url || 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800'}" 
+                             class="news-detail-img" style="max-height: 300px;" alt="${news.title}">
+                    </div>
+                    
+                    <div class="news-meta">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p class="mb-2"><i class="fas fa-tag me-2 text-warning"></i><strong>Danh mục:</strong> ${getCategoryName(news.category)}</p>
+                                <p class="mb-2"><i class="fas fa-calendar me-2 text-warning"></i><strong>Ngày đăng:</strong> ${formatDateTime(news.created_at)}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-2"><i class="fas fa-eye me-2 text-warning"></i><strong>Lượt xem:</strong> ${news.views || 1}</p>
+                                <p class="mb-0"><i class="fas fa-clock me-2 text-warning"></i><strong>Thời gian đọc:</strong> ${news.readTime || 3} phút</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="news-content">
+                        ${news.content || '<p>Không có nội dung chi tiết</p>'}
+                    </div>
+                    
+                    ${news.tags && news.tags.length > 0 ? `
+                        <div class="mt-4">
+                            <strong><i class="fas fa-tags me-2 text-warning"></i>Tags:</strong>
+                            ${news.tags.map(tag => `<span class="badge bg-light text-dark me-2">#${tag}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                `;
+                
+                document.getElementById('newsModalBody').innerHTML = content;
+                
+                // Share buttons
+                const shareUrl = window.location.href.split('?')[0] + '?news=' + newsId;
+                const shareText = `📰 ${news.title} - Mixed Coffee`;
+                
+                document.getElementById('shareButtons').innerHTML = `
+                    <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" 
+                       target="_blank" class="share-btn fb-color" title="Chia sẻ lên Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}" 
+                       target="_blank" class="share-btn twitter-color" title="Chia sẻ lên Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="share-btn copy-color" onclick="copyToClipboard('${shareUrl}')" title="Sao chép link">
+                        <i class="fas fa-copy"></i>
+                    </a>
+                `;
+                
+                // Show modal
+                const modal = new bootstrap.Modal(document.getElementById('newsDetailModal'));
+                modal.show();
+            } else {
+                alert('Không tìm thấy tin tức này');
+            }
+        } catch (error) {
+            console.error("Error loading news detail:", error);
+            alert('Không thể tải chi tiết tin tức: ' + error.message);
+        }
+    }
+    
+    function setupEventListeners() {
+        // Category filter
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentCategory = this.getAttribute('data-category');
+                currentPage = 1;
+                renderNewsGrid();
+                renderPagination();
+            });
+        });
+        
+        // Newsletter subscription
+        document.getElementById('btn-subscribe').addEventListener('click', function() {
+            const email = document.getElementById('newsletter-email').value;
+            if (!email || !email.includes('@')) {
+                alert('Vui lòng nhập email hợp lệ!');
+                return;
+            }
+            
+            alert('Cảm ơn bạn đã đăng ký nhận tin từ Mixed Coffee!');
+            document.getElementById('newsletter-email').value = '';
+        });
+        
+        // Check URL for news parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const newsParam = urlParams.get('news');
+        if (newsParam) {
+            viewNewsDetail(newsParam);
+        }
+    }
+    
+    // Helper functions
+    function getCategoryName(category) {
+        const categories = {
+            'khuyen_mai': 'Khuyến mãi',
+            'su_kien': 'Sự kiện',
+            'khai_truong': 'Khai trương',
+            'san_pham': 'Sản phẩm',
+            'workshop': 'Workshop',
+            'cong_dong': 'Cộng đồng'
+        };
+        return categories[category] || category;
+    }
+    
+    function getCategoryBadgeClass(category) {
+        const classes = {
+            'khuyen_mai': 'bg-success',
+            'su_kien': 'bg-info',
+            'khai_truong': 'bg-warning',
+            'san_pham': 'bg-danger',
+            'workshop': 'bg-primary',
+            'cong_dong': 'bg-secondary'
+        };
+        return classes[category] || 'bg-secondary';
+    }
+    
+    function formatDate(dateString) {
+        if (!dateString) return '';
+        try {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('vi-VN');
+        } catch {
+            return dateString;
+        }
+    }
+    
+    function formatDateTime(dateString) {
+        if (!dateString) return '';
+        try {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('vi-VN') + ' ' + date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        } catch {
+            return dateString;
+        }
+    }
+    
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            alert('Đã sao chép link vào clipboard!');
+        });
+        return false;
+    }
+    
+    // Global functions
+    window.changePage = function(page) {
+        currentPage = page;
+        renderNewsGrid();
+        renderPagination();
+        window.scrollTo({ top: document.getElementById('news-grid').offsetTop - 100, behavior: 'smooth' });
+    };
+    
+    window.viewNewsDetail = viewNewsDetail;
+    window.copyToClipboard = copyToClipboard;
+    
+</script>
+</body>
+</html>

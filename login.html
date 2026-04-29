@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng Nhập - Mixed Coffee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="icon.png" type="image/png">
+    <style>
+        .auth-box {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-top: 5px solid var(--accent-gold);
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+        .input-error {
+            border-color: #dc3545 !important;
+            background-color: #fff8f8;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+    </style>
+</head>
+<body style="background-color: var(--primary-bg); min-height: 100vh; display: flex; flex-direction: column;">
+
+    <div class="container mt-3">
+        <a href="index.html" class="btn btn-outline-light">
+            <i class="fas fa-arrow-left me-2"></i>Về Trang Chủ
+        </a>
+    </div>
+
+    <div class="flex-grow-1 d-flex align-items-center justify-content-center">
+        <div class="auth-box fade-in-up">
+            <div class="text-center mb-4">
+                <h2 style="color: var(--primary-bg); font-family: 'Oswald'">
+                    <i class="fas fa-coffee me-2"></i>MIXED COFFEE
+                </h2>
+                <p class="text-muted">Đăng nhập để trải nghiệm tốt nhất</p>
+            </div>
+            
+            <ul class="nav nav-tabs mb-3" id="myTab">
+                <li class="nav-item">
+                    <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-pane">
+                        <i class="fas fa-sign-in-alt me-2"></i>Đăng Nhập
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-pane">
+                        <i class="fas fa-user-plus me-2"></i>Đăng Ký
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="login-pane">
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                            <input type="email" id="login-email" class="form-control" placeholder="admin@mixed.com" required>
+                        </div>
+                        <div class="error-message" id="login-email-error">Email không hợp lệ</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mật khẩu</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" id="login-pass" class="form-control" placeholder="Nhập mật khẩu..." required>
+                        </div>
+                        <div class="error-message" id="login-pass-error">Mật khẩu không được để trống</div>
+                    </div>
+                    <button id="btn-login-submit" class="btn btn-warning w-100 fw-bold py-2">
+                        <i class="fas fa-sign-in-alt me-2"></i>ĐĂNG NHẬP NGAY
+                    </button>
+                    
+                    <div class="text-center mt-3">
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Dùng admin@mixed.com / admin123 để test quyền Admin
+                        </small>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="register-pane">
+                    <div class="alert alert-info small">
+                        <i class="fas fa-gift me-1"></i>
+                        Đăng ký thành viên để nhận ưu đãi và đặt hàng dễ dàng.
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email đăng ký</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                            <input type="email" id="reg-email" class="form-control" placeholder="Email của bạn" required>
+                        </div>
+                        <div class="error-message" id="reg-email-error">Email không hợp lệ</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mật khẩu mới</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" id="reg-pass" class="form-control" placeholder="Tối thiểu 6 ký tự..." required>
+                        </div>
+                        <div class="error-message" id="reg-pass-error">Mật khẩu tối thiểu 6 ký tự</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Nhập lại mật khẩu</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                            <input type="password" id="reg-pass-confirm" class="form-control" placeholder="Nhập lại mật khẩu..." required>
+                        </div>
+                        <div class="error-message" id="reg-pass-confirm-error">Mật khẩu không khớp</div>
+                    </div>
+                    <button id="btn-register-submit" class="btn btn-dark w-100 fw-bold py-2">
+                        <i class="fas fa-user-plus me-2"></i>ĐĂNG KÝ TÀI KHOẢN
+                    </button>
+                    
+                    <div class="mt-3 text-center">
+                        <small class="text-muted">
+                            Bằng việc đăng ký, bạn đồng ý với 
+                            <a href="#" class="text-primary">Điều khoản sử dụng</a>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center text-white py-3">
+        <small>© 2024 Mixed Coffee. All rights reserved.</small>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module">
+        import { handleAuth } from './app.js';
+
+        console.log("Script login.html đã tải xong");
+
+        // Hàm bật/tắt loading
+        const setLoading = (button, isLoading) => {
+            if (isLoading) {
+                button.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Đang xử lý...';
+                button.disabled = true;
+            } else {
+                if (button.id === 'btn-login-submit') {
+                    button.innerHTML = '<i class="fas fa-sign-in-alt me-2"></i>ĐĂNG NHẬP NGAY';
+                } else {
+                    button.innerHTML = '<i class="fas fa-user-plus me-2"></i>ĐĂNG KÝ TÀI KHOẢN';
+                }
+                button.disabled = false;
+            }
+        };
+
+        // Hàm validate email
+        const validateEmail = (email) => {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        };
+
+        // Hàm show error
+        const showError = (elementId, message) => {
+            const errorEl = document.getElementById(elementId);
+            const inputEl = document.getElementById(elementId.replace('-error', ''));
+            
+            if (errorEl && inputEl) {
+                errorEl.textContent = message;
+                errorEl.style.display = 'block';
+                inputEl.classList.add('input-error');
+            }
+        };
+
+        // Hàm hide error
+        const hideError = (elementId) => {
+            const errorEl = document.getElementById(elementId);
+            const inputEl = document.getElementById(elementId.replace('-error', ''));
+            
+            if (errorEl && inputEl) {
+                errorEl.style.display = 'none';
+                inputEl.classList.remove('input-error');
+            }
+        };
+
+        // Gắn sự kiện cho nút Đăng Nhập
+        const btnLogin = document.getElementById('btn-login-submit');
+        if(btnLogin) {
+            btnLogin.addEventListener('click', async () => {
+                console.log("Đã bấm nút Đăng nhập");
+                
+                const email = document.getElementById('login-email').value.trim();
+                const pass = document.getElementById('login-pass').value.trim();
+                
+                // Reset errors
+                hideError('login-email-error');
+                hideError('login-pass-error');
+                
+                let isValid = true;
+                
+                if (!email) {
+                    showError('login-email-error', 'Email không được để trống');
+                    isValid = false;
+                } else if (!validateEmail(email)) {
+                    showError('login-email-error', 'Email không hợp lệ');
+                    isValid = false;
+                }
+                
+                if (!pass) {
+                    showError('login-pass-error', 'Mật khẩu không được để trống');
+                    isValid = false;
+                }
+                
+                if (!isValid) return;
+                
+                setLoading(btnLogin, true);
+                await handleAuth(false, email, pass);
+                setLoading(btnLogin, false);
+            });
+        }
+
+        // Gắn sự kiện cho nút Đăng Ký
+        const btnReg = document.getElementById('btn-register-submit');
+        if(btnReg) {
+            btnReg.addEventListener('click', async () => {
+                console.log("Đã bấm nút Đăng ký");
+                
+                const email = document.getElementById('reg-email').value.trim();
+                const pass = document.getElementById('reg-pass').value.trim();
+                const passConfirm = document.getElementById('reg-pass-confirm').value.trim();
+                
+                // Reset errors
+                hideError('reg-email-error');
+                hideError('reg-pass-error');
+                hideError('reg-pass-confirm-error');
+                
+                let isValid = true;
+                
+                if (!email) {
+                    showError('reg-email-error', 'Email không được để trống');
+                    isValid = false;
+                } else if (!validateEmail(email)) {
+                    showError('reg-email-error', 'Email không hợp lệ');
+                    isValid = false;
+                }
+                
+                if (!pass) {
+                    showError('reg-pass-error', 'Mật khẩu không được để trống');
+                    isValid = false;
+                } else if (pass.length < 6) {
+                    showError('reg-pass-error', 'Mật khẩu tối thiểu 6 ký tự');
+                    isValid = false;
+                }
+                
+                if (!passConfirm) {
+                    showError('reg-pass-confirm-error', 'Vui lòng nhập lại mật khẩu');
+                    isValid = false;
+                } else if (pass !== passConfirm) {
+                    showError('reg-pass-confirm-error', 'Mật khẩu không khớp');
+                    isValid = false;
+                }
+                
+                if (!isValid) return;
+                
+                setLoading(btnReg, true);
+                await handleAuth(true, email, pass);
+                setLoading(btnReg, false);
+            });
+        }
+
+        // Auto-focus first input
+        document.getElementById('login-email').focus();
+        
+        // Clear errors on input
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', () => {
+                const errorId = input.id + '-error';
+                hideError(errorId);
+            });
+        });
+    </script>
+</body>
+</html>
